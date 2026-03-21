@@ -1,0 +1,36 @@
+# Archivos y carpetas compiladas
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+
+# Visual Studio
+.vs/
+*.sln.docstates
+*.user
+*.userosscache
+*.sln.iml
+.vscode/
+
+# Archivos de configuración local
+appsettings.Development.json
+appsettings.Local.json
+
+# Logs
+*.log
+
+# Archivos temporales
+*.tmp
+*.temp
+
+# Base de datos
+*.mdf
+*.ldf
+
+# Node modules (si aplica)
+node_modules/
+
+# OS
+Thumbs.db
+.DS_Store

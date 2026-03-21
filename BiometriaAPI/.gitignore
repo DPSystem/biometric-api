@@ -1,0 +1,83 @@
+# Archivos compilados
+bin/
+obj/
+*.o
+*.a
+*.so
+
+# Archivos de Visual Studio
+.vs/
+.vscode/
+*.user
+*.suo
+*.sln.docstates
+*.aps
+*.ncb
+*.VC.db
+
+# Archivos de usuario
+*.swp
+*.swo
+*~
+
+# Archivos de configuración local
+appsettings.local.json
+appsettings.*.local.json
+
+# SQL Server
+*.mdf
+*.ldf
+*.ndf
+
+# Package manager
+packages/
+.nuget/
+
+# NuGet
+*.nupkg
+*.snupkg
+
+# Test results
+TestResults/
+.TestRunner/
+
+# Archivos de Debug
+.debug/
+
+# Archivos de publicación
+publish/
+PublishProfiles/
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Node modules (si se usa en frontend)
+node_modules/
+
+# npm
+package-lock.json
+yarn.lock
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Otros
+*.tmp
+temp/
+tmp/
+dist/

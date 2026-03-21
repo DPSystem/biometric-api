@@ -1,0 +1,168 @@
+🚀 **GUÍA RÁPIDA DE INICIO - Biometría API**
+
+═══════════════════════════════════════════════════════════════════
+
+## 📋 PRE-REQUISITOS
+
+✓ .NET 8 SDK instalado (https://dotnet.microsoft.com/download)
+✓ SQL Server en ejecución
+✓ Terminal/PowerShell/CMD en la carpeta del proyecto
+
+═══════════════════════════════════════════════════════════════════
+
+## ⚡ INICIO RÁPIDO (3 pasos)
+
+### Paso 1: Restaurar dependencias
+```
+dotnet restore
+```
+
+### Paso 2: Ejecutar la aplicación
+```
+dotnet run
+```
+
+### Paso 3: Abrir Swagger
+```
+http://localhost:5000
+```
+
+✨ ¡Con eso es suficiente! La BD se crea automáticamente.
+
+═══════════════════════════════════════════════════════════════════
+
+## 📁 ESTRUCTURA DEL PROYECTO
+
+BiometriaAPI/
+├── Controllers/        → Endpoints de la API
+├── Models/
+│   ├── Entities/      → Mapeo de tablas (Biometria, etc)
+│   └── DTOs/          → Objetos de solicitud/respuesta
+├── Data/              → Context de Entity Framework
+├── Services/          → Lógica de negocio
+├── Program.cs         → Configuración principal
+├── appsettings.json   → Configuración (incluir BD)
+└── README.md          → Documentación completa
+
+═══════════════════════════════════════════════════════════════════
+
+## 🔧 CONFIGURACIÓN
+
+### Editar appsettings.json si es necesario:
+
+**LocalDB (por defecto):**
+```json
+"BiometriaDB": "Server=.;Database=Biometria;Trusted_Connection=True;TrustServerCertificate=True;"
+```
+
+**SQL Server Express:**
+```json
+"BiometriaDB": "Server=localhost\\SQLEXPRESS;Database=Biometria;Trusted_Connection=True;TrustServerCertificate=True;"
+```
+
+**SQL Server con usuario/contraseña:**
+```json
+"BiometriaDB": "Server=tu_servidor;Database=Biometria;User Id=usuario;Password=contraseña;"
+```
+
+═══════════════════════════════════════════════════════════════════
+
+## 🧪 PROBAR LA API
+
+### En Swagger (http://localhost:5000):
+
+1. Hacer clic en "Try it out" en cualquier endpoint
+2. Llenar los datos
+3. Hacer clic en "Execute"
+
+### Con PowerShell (Ejemplos):
+
+```powershell
+# Registrar huellas
+$body = @{
+    dni = "12345678"
+    usuarioRegistro = "admin"
+    templates = @(
+        @{
+            dedo = "PulgarDerecho"
+            template = "Qk1QAAA+AAAFAA4ADgAJAAkACQACAAIACQAJAAAAAAAEAAAABAAAABAAAAA=="
+            algoritmo = "ANSI378"
+        }
+    )
+} | ConvertTo-Json
+
+Invoke-RestMethod -Uri "http://localhost:5000/api/biometria" `
+  -Method Post -Body $body -ContentType "application/json"
+
+# Obtener huellas
+Invoke-RestMethod -Uri "http://localhost:5000/api/biometria/12345678" -Method Get
+
+# Verificar faltantes
+$body = @{ dnis = @("12345678", "99999999") } | ConvertTo-Json
+
+Invoke-RestMethod -Uri "http://localhost:5000/api/biometria/verificar-faltantes" `
+  -Method Post -Body $body -ContentType "application/json"
+```
+
+═══════════════════════════════════════════════════════════════════
+
+## 📚 DOCUMENTACIÓN
+
+- **README.md** → Documentación completa
+- **TESTING.md** → Ejemplos de pruebas
+- **database_setup.sql** → Script para crear BD manualmente
+
+═══════════════════════════════════════════════════════════════════
+
+## 🐛 SOLUCIONAR PROBLEMAS
+
+### Error: "Cannot connect to server"
+→ Verificar que SQL Server está ejecutándose
+→ Verificar la cadena de conexión en appsettings.json
+
+### Error: "Port 5000 is already in use"
+→ Cambiar puerto en launchSettings.json
+→ O cerrar la otra aplicación que usa puerto 5000
+
+### Error: "CERTIFICATE_VERIFY_FAILED"
+→ La conexión HTTPS es normal en desarrollo
+→ Usar http://localhost:5000 en lugar de https
+
+═══════════════════════════════════════════════════════════════════
+
+## 🚀 DESPLIEGUE A PRODUCCIÓN
+
+### Build Release (optimizado):
+```
+dotnet build -c Release
+```
+
+### Publicar (para servidor):
+```
+dotnet publish -c Release -o ./publish
+```
+
+### Con Docker (recomendado):
+Ver instrucciones en README.md
+
+═══════════════════════════════════════════════════════════════════
+
+## 📞 ENDPOINTS
+
+✅ GET /api/biometria/{dni}
+    → Obtener templates de un DNI
+
+✅ POST /api/biometria
+    → Registrar nuevos templates
+
+✅ POST /api/biometria/verificar-faltantes
+    → Verificar DNIs sin huellas
+
+✅ GET /api/biometria/health
+    → Verificar estado de la API
+
+═══════════════════════════════════════════════════════════════════
+
+¡Listo para usar! Ejecuta: dotnet run
+
+👩‍💻 ¡Feliz desarrollo!
