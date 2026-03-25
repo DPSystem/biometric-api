@@ -8,7 +8,7 @@ namespace BiometriaAPI.Models.DTOs
     /// <summary>
     /// Nombre del dedo
     /// </summary>
-    public string? Dedo { get; set; }
+    public int? Dedo { get; set; }
 
     /// <summary>
     /// Template en formato Base64

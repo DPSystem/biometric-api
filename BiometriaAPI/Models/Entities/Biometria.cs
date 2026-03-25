@@ -18,7 +18,7 @@ namespace BiometriaAPI.Models.Entities
     /// <summary>
     /// Nombre del dedo (ej: PulgarDerecho, IndiceDerecho, etc)
     /// </summary>
-    public string? Dedo { get; set; }
+    public int? Dedo { get; set; }
 
     /// <summary>
     /// Template biométrico en formato binario

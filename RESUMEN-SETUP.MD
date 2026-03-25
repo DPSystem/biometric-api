@@ -12,11 +12,13 @@ fa1c155 🔄 PUNTO DE RESTAURACION - BiometricAPI version estable antes de integ
 ```
 
 **Para volver al punto anterior:**
+
 ```bash
 git reset --hard fa1c155
 ```
 
 **Para ver el estado actual:**
+
 ```bash
 git log --oneline
 ```
@@ -29,17 +31,17 @@ git log --oneline
 
 **Contenido incluido:**
 
-| Sección | Detalles |
-|---------|----------|
-| **Objetivo General** | Consumir API completamente desde cliente en lugar de operaciones locales |
-| **Flujos de Negocio** | 4 flujos documentados (Registro, Verificación 1:1, Búsqueda 1:N, Verificación de Faltantes) |
-| **Componentes a Implementar** | 4 servicios clave: APIClient, BiometricMatcher, BiometricCache, AuditService |
-| **Especificaciones Técnicas** | DTOs, configuración, modelos de datos |
-| **Seguridad** | Configuración para desarrollo y producción |
-| **Testing & Validación** | 6 tests de ejemplo |
-| **Migración a Producción** | Checklist completo de validación |
-| **Monitoreo** | Métricas y alertas recomendadas |
-| **Preguntas para IA VS 2025** | 7 prompts específicos para generar código |
+| Sección                       | Detalles                                                                                    |
+| ----------------------------- | ------------------------------------------------------------------------------------------- |
+| **Objetivo General**          | Consumir API completamente desde cliente en lugar de operaciones locales                    |
+| **Flujos de Negocio**         | 4 flujos documentados (Registro, Verificación 1:1, Búsqueda 1:N, Verificación de Faltantes) |
+| **Componentes a Implementar** | 4 servicios clave: APIClient, BiometricMatcher, BiometricCache, AuditService                |
+| **Especificaciones Técnicas** | DTOs, configuración, modelos de datos                                                       |
+| **Seguridad**                 | Configuración para desarrollo y producción                                                  |
+| **Testing & Validación**      | 6 tests de ejemplo                                                                          |
+| **Migración a Producción**    | Checklist completo de validación                                                            |
+| **Monitoreo**                 | Métricas y alertas recomendadas                                                             |
+| **Preguntas para IA VS 2025** | 7 prompts específicos para generar código                                                   |
 
 ---
 
@@ -112,6 +114,7 @@ Cuando pases `Instrucciones-BiometricAPI.MD` a la IA de VS 2025, pide específic
 ## 🔑 Puntos Clave de la Estrategia
 
 ### ❌ NO HACER
+
 ```csharp
 // ❌ Guardar templates localmente en archivos
 File.WriteAllBytes($"C:\\Templates\\{dni}.bin", templateBytes);
@@ -124,6 +127,7 @@ using (SQLiteConnection conn = new SQLiteConnection("Data Source=biometric.db"))
 ```
 
 ### ✅ HACER
+
 ```csharp
 // ✅ Usar API como única fuente de verdad
 var resultado = await _apiClient.RegistrarTemplates(request);
@@ -194,14 +198,14 @@ git checkout -b feature/cliente-biometrico
 
 ## ✨ Estado del Proyecto
 
-| Aspecto | Estado | Detalles |
-|---------|--------|----------|
-| API Backend | ✅ Completa | ASP.NET Core 8, SQL Server, SWAGGER |
-| Punto Restauración | ✅ Creado | Commit fa1c155 |
-| Instrucciones Cliente | ✅ Generadas | 715 líneas documentadas |
-| Cliente Frontend | ⏳ Pendiente | Usar IA VS 2025 con instrucciones |
-| Testing Local | ⏳ Pendiente | 6 tests propuestos |
-| Producción | ⏳ Pendiente | Después de validar localmente |
+| Aspecto               | Estado       | Detalles                            |
+| --------------------- | ------------ | ----------------------------------- |
+| API Backend           | ✅ Completa  | ASP.NET Core 8, SQL Server, SWAGGER |
+| Punto Restauración    | ✅ Creado    | Commit fa1c155                      |
+| Instrucciones Cliente | ✅ Generadas | 715 líneas documentadas             |
+| Cliente Frontend      | ⏳ Pendiente | Usar IA VS 2025 con instrucciones   |
+| Testing Local         | ⏳ Pendiente | 6 tests propuestos                  |
+| Producción            | ⏳ Pendiente | Después de validar localmente       |
 
 ---
 
